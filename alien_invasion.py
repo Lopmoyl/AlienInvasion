@@ -22,7 +22,7 @@ class AlienInvasion:
 
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
-        self.alien = pygame.sprite.Group()
+        self.aliens = pygame.sprite.Group()
         self._create_fleet()
 
 
@@ -84,12 +84,15 @@ class AlienInvasion:
          alien_width = alien.rect.width
          current_x = alien_width
          while current_x < (self.settings.screen_width-2*alien_width):
-              new_alien = Alien(self)
-              new_alien_x = current_x
-              new_alien.rect.x = current_x
-              self.alien.add(new_alien)
+              self._create_alien(current_x)
               current_x += 2*alien_width
-
+    
+    def _create_alien(self, x_position):
+         """Create an alien and place it in the row"""
+         new_alien = Alien(self)
+         new_alien.x = x_position
+         new_alien.rect.x = x_position
+         self.aliens.add(new_alien)
     
 
     def _update_screen(self):
@@ -98,7 +101,7 @@ class AlienInvasion:
         for bullet in self.bullets.sprites():
              bullet.draw_bullet()
         self.ship.blitme()
-        self.alien.draw(self.screen)
+        self.aliens.draw(self.screen)
         pygame.display.flip()
 
     def _update_bullets(self):
