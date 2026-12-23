@@ -1,1 +1,1 @@
-s
+self._update_aliens()
