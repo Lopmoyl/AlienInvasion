@@ -147,6 +147,9 @@ class AlienInvasion:
          self._check_fleet_edges()
          """Update the positions of all aliens in the fleet"""
          self.aliens.update()
+         #Look for alien-ship collisions.
+         if pygame.sprite.spritecollideany(self.ship, self.aliens):
+              print("Ship hit!")
 
 if __name__ == '__main__':
     ai = AlienInvasion()
