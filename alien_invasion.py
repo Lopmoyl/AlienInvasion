@@ -102,6 +102,8 @@ class AlienInvasion:
               #Create a new fleet and center the ship.
               self._create_fleet()
               self.ship.center_ship()
+              #Hiding the mouse cursor.
+              pygame.mouse.set_visible(False)
 
     def _fire_bullet(self):
          """Create a new bullet and add it to the bullets group"""
@@ -217,6 +219,7 @@ class AlienInvasion:
             sleep(0.5)
          else:
               self.game_active = False
+              pygame.mouse.set_visible(True)
 
 if __name__ == '__main__':
     ai = AlienInvasion()
