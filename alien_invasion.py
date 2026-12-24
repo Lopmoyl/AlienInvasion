@@ -189,6 +189,7 @@ class AlienInvasion:
               #Destory existing bullets and create new fleet
               self.bullets.empty()
               self._create_fleet()
+              self.settings.increase_speed()
          
     
     def _update_aliens(self):
@@ -217,6 +218,7 @@ class AlienInvasion:
 
             #Pause
             sleep(0.5)
+            
          else:
               self.game_active = False
               pygame.mouse.set_visible(True)
