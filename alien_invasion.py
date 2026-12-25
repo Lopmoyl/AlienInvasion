@@ -97,6 +97,7 @@ class AlienInvasion:
               #Reset the game statistics.
               self.stats.reset_stats()
               self.sb.prep_score()
+              self.sb.prep_level()
               self.game_active = True
 
               #Get rid of any remaining bullets and aliens
@@ -128,6 +129,10 @@ class AlienInvasion:
               self.bullets.empty()
               self._create_fleet()
               self.settings.increase_speed()
+
+              #Increase level
+              self.stats.level += 1
+              self.sb.prep_level()
          
     def _fire_bullet(self):
          """Create a new bullet and add it to the bullets group"""
