@@ -96,7 +96,7 @@ class AlienInvasion:
               self.settings.initialize_dynamic_settings()
               #Reset the game statistics.
               self.stats.reset_stats()
-              
+              self.sb.prep_score()
               self.game_active = True
 
               #Get rid of any remaining bullets and aliens
@@ -109,6 +109,8 @@ class AlienInvasion:
               self.ship.center_ship()
               #Hiding the mouse cursor.
               pygame.mouse.set_visible(False)
+
+         
 
     def _check_bullet_alien_collisions(self):
          """Respond to bullet-alien collisions."""
